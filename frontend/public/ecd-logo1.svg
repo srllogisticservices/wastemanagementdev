@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Environment Conservation Division">
+  <defs>
+    <linearGradient id="ecd-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d5c45"/>
+      <stop offset="100%" stop-color="#083d2c"/>
+    </linearGradient>
+    <linearGradient id="ecd-leaf" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7dd3a8"/>
+      <stop offset="100%" stop-color="#d4f5e4"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="24" fill="url(#ecd-bg)"/>
+  <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+  <path d="M60 28c-14 18-22 32-22 46 0 12 10 22 22 22s22-10 22-22c0-14-8-28-22-46z" fill="url(#ecd-leaf)" opacity="0.95"/>
+  <path d="M60 40c-8 12-12 22-12 32 0 7 5 12 12 12s12-5 12-12c0-10-4-20-12-32z" fill="#0d5c45" opacity="0.35"/>
+  <text x="60" y="68" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="800" fill="#ffffff" letter-spacing="2">ECD</text>
+</svg>
