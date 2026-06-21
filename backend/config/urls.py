@@ -21,6 +21,8 @@ urlpatterns = [
     path('api/complaints/', include('apps.complaints.urls')),
     path('api/resources/', include('apps.resources.urls')),
     path('api/administration/', include('apps.administration.urls')),
+    path('api/compliance/', include('apps.compliance.urls')),
+    path('api/search/', include('apps.search.urls')),
 ]
 
 if settings.DEBUG:

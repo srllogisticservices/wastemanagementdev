@@ -8,6 +8,7 @@ export const PROVINCIAL_STAFF_PATHS = [
   '/categories',
   '/activities',
   '/facilities',
+  '/compliance',
   '/resources',
   '/data-import-export',
 ]

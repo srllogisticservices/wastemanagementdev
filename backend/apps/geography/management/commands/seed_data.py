@@ -195,7 +195,7 @@ class Command(BaseCommand):
                     'capacity building, policy support, and provincial implementation across '
                     'all provinces and city councils of Solomon Islands.'
                 ),
-                'implementing_agency': 'Environment Conservation Division',
+                'implementing_agency': 'Environment and Conservation Division',
                 'donor_agency': 'JICA',
                 'contact_person': 'National J-JRISMS Coordinator',
                 'contact_phone': '+677 20001',

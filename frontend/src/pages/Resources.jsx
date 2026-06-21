@@ -58,7 +58,7 @@ export default function Resources() {
     <div className="resources-page">
       <ProvincialScopeBanner />
       <div className="page-header portal-brand-header">
-        <h2>Resources &amp; Documents</h2>
+        <h2>Resources</h2>
         <p>
           {isProvincialPortalOnly
             ? `${provinceName} — ordinances, policies, strategies, guidelines, research, and training materials`

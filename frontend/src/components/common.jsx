@@ -107,6 +107,11 @@ export function StatusBadge({ status }) {
 
 export function PageLoader({ loading, error, children }) {
   if (loading) return <div className="loading">Loading...</div>
-  if (error) return <div className="error">Error: {error}. Ensure the backend API is running.</div>
+  if (error) {
+    const hint = /not responding|ECONNREFUSED|Failed to fetch|NetworkError/i.test(error)
+      ? ' Ensure the backend API is running.'
+      : ''
+    return <div className="error">Error: {error}.{hint}</div>
+  }
   return children
 }

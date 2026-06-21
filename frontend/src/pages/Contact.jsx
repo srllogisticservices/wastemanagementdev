@@ -1,21 +1,22 @@
 import EnquiriesContactCard from '../components/EnquiriesContactCard'
+import PageHeader from '../components/PageHeader'
 import ProvincialStaffAccessCard from '../components/ProvincialStaffAccessCard'
+import { ECD_DIVISION, ECD_MINISTRY, PORTAL_NAME } from '../branding'
 import { ECD_ENQUIRIES_CONTACT } from '../contactInfo'
 
 export default function Contact() {
   return (
     <div>
-      <div className="page-header">
-        <h2>Contact ECD</h2>
-        <p>Environment Conservation Division — Solomon Islands</p>
-      </div>
+      <PageHeader title="Contact ECD">
+        {ECD_DIVISION} — {ECD_MINISTRY}
+      </PageHeader>
 
       <div className="grid-2">
         <div className="card">
-          <h3>Environment Conservation Division</h3>
+          <h3>{ECD_DIVISION}</h3>
           <p><strong>Ministry:</strong> {ECD_ENQUIRIES_CONTACT.ministry}</p>
           <p><strong>Country:</strong> Solomon Islands</p>
-          <p><strong>Portal:</strong> Waste Management Database Portal</p>
+          <p><strong>Portal:</strong> {PORTAL_NAME}</p>
         </div>
 
         <EnquiriesContactCard />

@@ -30,6 +30,7 @@ from .serializers import (
     PortalPermissionSerializer,
     PortalRoleSerializer,
     StaffProfileSerializer,
+    StaffProfileWriteSerializer,
     SystemSettingSerializer,
 )
 
@@ -315,12 +316,25 @@ class BackupRecordViewSet(viewsets.ModelViewSet):
     required_permission = 'administration.manage'
 
 
-class StaffProfileViewSet(viewsets.ReadOnlyModelViewSet):
+class StaffProfileViewSet(viewsets.ModelViewSet):
     queryset = StaffProfile.objects.select_related('user', 'province').prefetch_related('roles', 'roles__permissions')
     serializer_class = StaffProfileSerializer
     permission_classes = [IsStaffUser, HasPortalPermission]
     required_permission = 'staff.view'
     filterset_fields = ['province', 'staff_type', 'is_active']
+    http_method_names = ['get', 'post', 'patch', 'head', 'options']
+
+    def get_serializer_class(self):
+        if self.action in ('create', 'update', 'partial_update'):
+            return StaffProfileWriteSerializer
+        return StaffProfileSerializer
+
+    def get_permissions(self):
+        if self.action in ('create', 'update', 'partial_update'):
+            self.required_permission = 'staff.manage'
+        else:
+            self.required_permission = 'staff.view'
+        return [IsStaffUser(), HasPortalPermission()]
 
     def get_queryset(self):
         qs = super().get_queryset()
@@ -328,6 +342,20 @@ class StaffProfileViewSet(viewsets.ReadOnlyModelViewSet):
         if profile and profile.staff_type == 'provincial' and profile.province_id:
             return qs.filter(province=profile.province)
         return qs
+
+    def perform_create(self, serializer):
+        profile = get_staff_profile(self.request.user)
+        if profile and profile.staff_type == 'provincial' and profile.province_id:
+            serializer.save(province_id=profile.province_id, staff_type='provincial')
+        else:
+            serializer.save()
+
+    def perform_update(self, serializer):
+        profile = get_staff_profile(self.request.user)
+        if profile and profile.staff_type == 'provincial' and profile.province_id:
+            serializer.save(province_id=profile.province_id, staff_type='provincial')
+        else:
+            serializer.save()
 
 
 class PortalRoleViewSet(viewsets.ReadOnlyModelViewSet):

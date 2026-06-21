@@ -10,8 +10,10 @@ export default function ProvincialScopeBanner() {
     <div className="provincial-scope-banner card">
       <span className="provincial-portal-badge">{provinceName} Province Portal</span>
       <p>
-        You are viewing and entering data for <strong>{provinceName}</strong> only.
-        All records are stored in the national database and are not visible to other provinces.
+        You enter and manage <strong>waste activities</strong> and <strong>facilities</strong> for{' '}
+        <strong>{provinceName}</strong> only.
+        {' '}In your provincial portal, <strong>programs and projects</strong> from all provinces
+        are shown <strong>read-only</strong> for national reference.
       </p>
       <div className="provincial-scope-links">
         <Link to="/provincial-portal">Provincial Portal</Link>

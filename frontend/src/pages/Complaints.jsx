@@ -1,44 +1,26 @@
 import { useCallback, useMemo, useState } from 'react'
 import { api } from '../api'
-import { useApi, DataTable, PageLoader } from '../components/common'
+import { COMPLAINTS_GROUPS } from '../complaintsFormConfig'
+import ComplaintsFormPanel from '../components/ComplaintsFormPanel'
+import { useApi } from '../components/common'
 import { useAuth } from '../context/AuthContext'
 import ProvincialScopeBanner from '../components/ProvincialScopeBanner'
 
-const SECTIONS = [
-  { title: 'Public Complaints', fetch: () => api.getComplaints(), cols: [
-    { key: 'reported_date', label: 'Date' }, { key: 'province_name', label: 'Province' },
-    { key: 'complaint_type', label: 'Type' }, { key: 'status', label: 'Status' },
-  ]},
-  { title: 'Illegal Dumping', fetch: () => api.getIllegalDumping(), cols: [
-    { key: 'site_name', label: 'Site' }, { key: 'province_name', label: 'Province' },
-    { key: 'discovered_date', label: 'Discovered' }, { key: 'status', label: 'Status' },
-  ]},
-  { title: 'Enforcement Actions', fetch: () => api.getEnforcement(), cols: [
-    { key: 'action_date', label: 'Date' }, { key: 'province_name', label: 'Province' },
-    { key: 'action_type', label: 'Type' }, { key: 'violator', label: 'Violator' },
-  ]},
-  { title: 'Inspections', fetch: () => api.getInspections(), cols: [
-    { key: 'inspection_date', label: 'Date' }, { key: 'province_name', label: 'Province' },
-    { key: 'inspection_type', label: 'Type' }, { key: 'compliance_status', label: 'Compliance' },
-  ]},
-  { title: 'Compliance Monitoring', fetch: () => api.getCompliance(), cols: [
-    { key: 'monitoring_date', label: 'Date' }, { key: 'province_name', label: 'Province' },
-    { key: 'requirement', label: 'Requirement' }, { key: 'compliance_level', label: 'Level %' },
-  ]},
-  { title: 'Notices & Penalties', fetch: () => api.getNoticesPenalties(), cols: [
-    { key: 'notice_number', label: 'Notice #' }, { key: 'province_name', label: 'Province' },
-    { key: 'notice_type', label: 'Type' }, { key: 'status', label: 'Status' },
-  ]},
-]
-
 export default function Complaints() {
-  const { isStaff } = useAuth()
+  const { isStaff, hasPermission } = useAuth()
+  const [activeGroup, setActiveGroup] = useState(COMPLAINTS_GROUPS[0].id)
+  const group = COMPLAINTS_GROUPS.find((g) => g.id === activeGroup) || COMPLAINTS_GROUPS[0]
+  const canManage = hasPermission('complaints.manage') || hasPermission('administration.manage')
 
   return (
-    <div>
+    <div className="compliance-page complaints-page">
       <div className="page-header portal-brand-header">
         <h2>Complaints & Enforcement</h2>
-        <p>Public complaints, illegal dumping, enforcement, inspections, and compliance</p>
+        <p>
+          All public complaints, illegal dumping, enforcement, inspections, and compliance
+          submissions for ECD review are listed here by category. ECD staff can review,
+          update status, and record outcomes.
+        </p>
       </div>
 
       {!isStaff && (
@@ -47,23 +29,51 @@ export default function Complaints() {
         </div>
       )}
 
-      {isStaff && SECTIONS.map((section) => (
-        <ComplaintSection key={section.title} section={section} />
-      ))}
-    </div>
-  )
-}
+      {isStaff && <ProvincialScopeBanner />}
 
-function ComplaintSection({ section }) {
-  const fetcher = useCallback(() => section.fetch(), [section])
-  const { data, loading, error } = useApi(fetcher)
+      {isStaff && canManage && (
+        <p className="portal-manage-note">
+          You can add, review, and update records in each category below. Public complaints
+          submitted through the portal appear in the Public Complaints queue.
+        </p>
+      )}
 
-  return (
-    <div className="card">
-      <h3>{section.title}</h3>
-      <PageLoader loading={loading} error={error}>
-        <DataTable columns={section.cols} rows={data} emptyMessage={`No ${section.title.toLowerCase()} records`} />
-      </PageLoader>
+      {isStaff && !canManage && (
+        <p className="portal-readonly-note compliance-readonly-note">
+          You can view ECD review records below. Contact an administrator for edit access.
+        </p>
+      )}
+
+      {isStaff && (
+        <>
+          <div className="compliance-tabs" role="tablist" aria-label="Complaints and enforcement categories">
+            {COMPLAINTS_GROUPS.map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                role="tab"
+                aria-selected={activeGroup === g.id}
+                className={`compliance-tab${activeGroup === g.id ? ' active' : ''}`}
+                onClick={() => setActiveGroup(g.id)}
+              >
+                {g.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="compliance-group-panel" role="tabpanel">
+            <h3 className="compliance-group-heading">{group.label}</h3>
+            <p className="portal-form-desc">{group.description}</p>
+            {group.sections.map((section) => (
+              <ComplaintsFormPanel
+                key={section.key}
+                section={section}
+                canManage={canManage && isStaff}
+              />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   )
 }
@@ -144,7 +154,7 @@ function PublicComplaintForm() {
       <p className="portal-form-desc">
         Use this form to report waste-related issues such as illegal dumping, odour, collection
         failures, or facility problems. Your complaint will be recorded for the selected province
-        and reviewed by Environment Conservation Division (ECD) staff.
+        and reviewed by Environment and Conservation Division (ECD) staff.
       </p>
 
       {submitError && <div className="login-error">{submitError}</div>}

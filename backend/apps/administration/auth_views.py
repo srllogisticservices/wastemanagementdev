@@ -9,7 +9,7 @@ from rest_framework.response import Response
 from apps.audit.models import AuditLog
 
 from .models import StaffProfile
-from .serializers import StaffProfileSerializer
+from .serializers import PublicStaffContactSerializer, StaffProfileSerializer
 
 
 def _build_user_payload(user):
@@ -121,6 +121,27 @@ def auth_me(request):
         'role': 'Public Portal Access',
         'description': 'Read-only access to national waste management data and reports',
         'permissions': ['dashboard.view', 'provinces.view', 'categories.view'],
+    })
+
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def public_contacts(request):
+    """Public staff directory for stakeholders — active profiles only, safe fields."""
+    queryset = (
+        StaffProfile.objects.filter(is_active=True)
+        .select_related('user', 'province')
+        .order_by('staff_type', 'province__name', 'user__last_name')
+    )
+    serializer = PublicStaffContactSerializer(queryset, many=True)
+    return Response({
+        'office': {
+            'ministry': 'Ministry of Environment, Climate Change, Disaster Management and Meteorology',
+            'division': 'Environment and Conservation Division',
+            'country': 'Solomon Islands',
+            'primary_phone': '788888',
+        },
+        'staff': serializer.data,
     })
 
 

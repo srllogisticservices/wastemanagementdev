@@ -61,7 +61,7 @@ class ProjectSerializer(ReportingDateSerializerMixin, serializers.ModelSerialize
 
     def get_provincial_portal_url(self, obj):
         if obj.province_id:
-            return f'/provincial-portal?province={obj.province_id}#projects-programs'
+            return f'/provincial-portal?province={obj.province_id}#programs-planning'
         return None
 
     def get_can_change_status(self, obj):

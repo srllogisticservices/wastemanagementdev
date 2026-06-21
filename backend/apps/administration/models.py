@@ -72,7 +72,7 @@ class StaffProfile(models.Model):
     )
     employee_id = models.CharField(max_length=30, unique=True)
     job_title = models.CharField(max_length=150)
-    department = models.CharField(max_length=150, default='Environment Conservation Division')
+    department = models.CharField(max_length=150, default='Environment and Conservation Division')
     phone = models.CharField(max_length=30, blank=True)
     organization = models.CharField(max_length=200, blank=True)
     staff_type = models.CharField(max_length=20, choices=STAFF_TYPES, default='provincial')

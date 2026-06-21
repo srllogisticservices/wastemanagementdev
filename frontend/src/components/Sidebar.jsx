@@ -3,7 +3,6 @@ import { NavLink } from 'react-router-dom'
 import { getNavItemsForUser } from '../portalStructure'
 import { useAuth } from '../context/AuthContext'
 import { NAV_ICONS } from './SidebarIcons'
-import { ECD_LOGO_SRC } from '../branding'
 
 function NavIcon({ name, active }) {
   const Icon = NAV_ICONS[name]
@@ -26,22 +25,6 @@ export default function Sidebar() {
 
   return (
     <aside className="sidebar">
-      <div className="sidebar-brand">
-        <img
-          src={ECD_LOGO_SRC}
-          alt=""
-          className="sidebar-brand-logo"
-          width={44}
-          height={44}
-        />
-        <h1>WMD Portal</h1>
-        <p>Waste Management Database</p>
-        <span className="sidebar-country">Solomon Islands</span>
-        <span className={`sidebar-access-badge${isStaff ? ' sidebar-access-staff' : ''}`}>
-          {isStaff ? 'Staff Portal' : 'Public Portal'}
-        </span>
-      </div>
-
       <nav className="sidebar-nav" aria-label={isStaff ? 'Staff navigation' : 'Public navigation'}>
         {navItems.map((item) => {
           if (item.action) {

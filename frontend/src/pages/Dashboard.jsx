@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { api } from '../api'
+import { PORTAL_NAME } from '../branding'
 import { useApi, PageLoader } from '../components/common'
 
 function currentPeriod() {
@@ -53,7 +54,7 @@ export default function Dashboard() {
     <div>
       <div className="page-header portal-brand-header dashboard-portal-banner">
         <h2>Dashboard</h2>
-        <p>Waste Management Database Portal — National overview &amp; provincial performance trends</p>
+        <p>{PORTAL_NAME} — National overview and provincial performance trends</p>
       </div>
 
       <PageLoader loading={loading} error={error}>

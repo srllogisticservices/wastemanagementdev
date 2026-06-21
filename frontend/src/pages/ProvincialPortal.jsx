@@ -57,8 +57,10 @@ export default function ProvincialPortal() {
   const portalLabel = isCityCouncil ? 'City Council Portal' : 'Provincial Portal'
   const showProvincePicker = isNationalStaff && !provinceId
 
+  const canManagePrograms = hasPermission('programs.manage') || hasPermission('administration.manage')
+  const canManageProjects = hasPermission('projects.manage') || hasPermission('administration.manage')
   const canManage = hasPermission('provincial_portal.manage')
-    || hasPermission('programs.manage')
+    || canManagePrograms
     || hasPermission('activities.manage')
     || hasPermission('facilities.manage')
 
@@ -70,6 +72,21 @@ export default function ProvincialPortal() {
   const categories = data?.waste_categories || []
   const facilities = data?.facilities || []
   const portalProjects = getPortalRows(data, 'programs_planning', 'projects')
+  const programsReadOnly = (data?.read_only_sections || []).includes('programs_planning')
+    || data?.data_scope?.programs === 'all_provinces_read_only'
+  const projectsReadOnly = (data?.read_only_sections || []).includes('projects')
+    || data?.data_scope?.projects === 'all_provinces_read_only'
+  const programCols = (mod) => {
+    const base = mod.cols.map((col) => (
+      col.key === 'status'
+        ? { ...col, render: (r) => <StatusBadge status={r.status} /> }
+        : col
+    ))
+    if (programsReadOnly && !base.some((c) => c.key === 'province_name')) {
+      return [{ key: 'province_name', label: 'Province' }, ...base]
+    }
+    return base
+  }
 
   if (showProvincePicker) {
     return (
@@ -121,13 +138,18 @@ export default function ProvincialPortal() {
               </>
             ) : (
               <>
-                Manage programs, waste categories, activities, and facilities for{' '}
-                <strong>{provinceName}</strong> only.
+                <strong>{provinceName}</strong> — enter activities and facilities for your province.
+                Programs and projects from all provinces are shown below as <strong>read-only</strong>.
               </>
             )}
           </p>
-          {canManage && (
+          {canManage && !programsReadOnly && (
             <p className="portal-manage-note">You have permission to manage forms for this province.</p>
+          )}
+          {programsReadOnly && (
+            <p className="portal-readonly-note">
+              Provincial data entry: activities &amp; facilities only. Programs &amp; projects are national read-only.
+            </p>
           )}
         </div>
         {province && (
@@ -156,48 +178,65 @@ export default function ProvincialPortal() {
         <PortalSection
           id="programs-planning"
           title="Programs & Planning"
-          description="Provincial ordinances, strategies, action plans, and waste programs"
+          description={
+            programsReadOnly
+              ? 'All provincial programs and projects nationwide — read-only reference'
+              : 'Provincial ordinances, strategies, action plans, waste programs, and projects'
+          }
         >
+          {programsReadOnly && (
+            <p className="portal-section-readonly-badge">Read-only · all provinces</p>
+          )}
+          {isNationalStaff && (canManagePrograms || canManageProjects) && (
+            <p className="portal-admin-manage-note">
+              National administrator:{' '}
+              <Link to="/projects">Create &amp; edit programs &amp; projects</Link>
+            </p>
+          )}
           {PROVINCIAL_PORTAL_PROGRAM_MODULES.map((mod) => (
             <div className="card portal-form-card" key={mod.key}>
               <h3>{mod.label}</h3>
               <DataTable
-                columns={mod.cols.map((col) => (
-                  col.key === 'status'
-                    ? { ...col, render: (r) => <StatusBadge status={r.status} /> }
-                    : col
-                ))}
+                columns={programCols(mod)}
                 rows={getPortalRows(data, 'programs_planning', mod.dataKey)}
-                emptyMessage={`No ${mod.label.toLowerCase()} for ${provinceName}`}
+                emptyMessage={`No ${mod.label.toLowerCase()} recorded`}
               />
             </div>
           ))}
-        </PortalSection>
 
-        <PortalSection
-          id="projects-programs"
-          title="J-JRISMS Projects & Programs"
-          description="Project type, implementing agency, donor, duration, and status — with staff comments on each project"
-        >
-          {PROVINCIAL_PORTAL_PROJECT_TYPES.map((mod) => {
-            const rows = filterProjectsByType(portalProjects, mod.filterType)
-            return (
-              <div className="card portal-form-card" key={mod.key}>
-                <h3>{mod.label}</h3>
-                {rows.length === 0 ? (
-                  <p className="portal-empty-hint">
-                    No {mod.label.toLowerCase()} for {provinceName}
-                  </p>
-                ) : (
-                  <div className="project-status-card-list">
-                    {rows.map((project) => (
-                      <ProjectStatusCard key={project.id} project={project} />
-                    ))}
-                  </div>
-                )}
-              </div>
-            )
-          })}
+          <div className="card portal-form-card" id="programs-projects">
+            <h3>Projects &amp; Programs</h3>
+            {projectsReadOnly && (
+              <p className="portal-section-readonly-badge">Read-only · all provinces</p>
+            )}
+            <p className="portal-form-desc">
+              National and provincial projects — type, implementing agency, donor, duration, and status.
+            </p>
+            {PROVINCIAL_PORTAL_PROJECT_TYPES.map((mod) => {
+              const rows = filterProjectsByType(portalProjects, mod.filterType)
+              return (
+                <div className="portal-project-type-group" key={mod.key}>
+                  <h4>{mod.label}</h4>
+                  {rows.length === 0 ? (
+                    <p className="portal-empty-hint">
+                      No {mod.label.toLowerCase()} recorded
+                    </p>
+                  ) : (
+                    <div className="project-status-card-list">
+                      {rows.map((project) => (
+                        <ProjectStatusCard
+                          key={project.id}
+                          project={project}
+                          readOnly={projectsReadOnly}
+                          highlightProvince={province?.name}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
         </PortalSection>
 
         <PortalSection
@@ -234,7 +273,7 @@ export default function ProvincialPortal() {
         <PortalSection
           id="waste-activities"
           title="Waste Activities"
-          description="Provincial records for collection, disposal, recycling, composting, monitoring, and enforcement"
+          description={`Provincial records for ${provinceName} only — collection, disposal, recycling, composting, monitoring, and enforcement`}
         >
           {PROVINCIAL_PORTAL_ACTIVITY_MODULES.map((mod) => (
             <div className="card portal-form-card" key={mod.key}>

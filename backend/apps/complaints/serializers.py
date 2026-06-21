@@ -14,6 +14,9 @@ from .models import (
 
 class PublicComplaintSerializer(ReportingDateSerializerMixin, serializers.ModelSerializer):
     province_name = serializers.CharField(source='province.name', read_only=True)
+    ward_name = serializers.CharField(source='ward.name', read_only=True, allow_null=True)
+    complaint_type_display = serializers.CharField(source='get_complaint_type_display', read_only=True)
+    status_display = serializers.CharField(source='get_status_display', read_only=True)
 
     class Meta:
         model = PublicComplaint
@@ -22,6 +25,7 @@ class PublicComplaintSerializer(ReportingDateSerializerMixin, serializers.ModelS
 
 class IllegalDumpingSerializer(ReportingDateSerializerMixin, serializers.ModelSerializer):
     province_name = serializers.CharField(source='province.name', read_only=True)
+    status_display = serializers.CharField(source='get_status_display', read_only=True)
 
     class Meta:
         model = IllegalDumping
@@ -30,6 +34,7 @@ class IllegalDumpingSerializer(ReportingDateSerializerMixin, serializers.ModelSe
 
 class EnforcementActionSerializer(ReportingDateSerializerMixin, serializers.ModelSerializer):
     province_name = serializers.CharField(source='province.name', read_only=True)
+    action_type_display = serializers.CharField(source='get_action_type_display', read_only=True)
 
     class Meta:
         model = EnforcementAction
@@ -38,6 +43,10 @@ class EnforcementActionSerializer(ReportingDateSerializerMixin, serializers.Mode
 
 class InspectionSerializer(ReportingDateSerializerMixin, serializers.ModelSerializer):
     province_name = serializers.CharField(source='province.name', read_only=True)
+    inspection_type_display = serializers.CharField(source='get_inspection_type_display', read_only=True)
+    compliance_status_display = serializers.CharField(
+        source='get_compliance_status_display', read_only=True,
+    )
 
     class Meta:
         model = Inspection
@@ -54,6 +63,8 @@ class ComplianceMonitoringSerializer(ReportingDateSerializerMixin, serializers.M
 
 class NoticePenaltySerializer(ReportingDateSerializerMixin, serializers.ModelSerializer):
     province_name = serializers.CharField(source='province.name', read_only=True)
+    notice_type_display = serializers.CharField(source='get_notice_type_display', read_only=True)
+    status_display = serializers.CharField(source='get_status_display', read_only=True)
 
     class Meta:
         model = NoticePenalty

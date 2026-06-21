@@ -18,7 +18,7 @@ def _root_payload(request):
 
     return {
         'service': 'Waste Management Database API',
-        'organization': 'Environment Conservation Division (ECD), Solomon Islands',
+        'organization': 'Environment and Conservation Division (ECD), Solomon Islands',
         'version': '1.0',
         'sample': sample,
         'endpoints': {

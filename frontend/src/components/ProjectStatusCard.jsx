@@ -26,6 +26,8 @@ export default function ProjectStatusCard({
   defaultExpanded = false,
   canChangeStatus = false,
   onStatusChange,
+  readOnly = false,
+  highlightProvince = null,
 }) {
   const { isStaff, hasPermission } = useAuth()
   const [expanded, setExpanded] = useState(defaultExpanded)
@@ -99,11 +101,26 @@ export default function ProjectStatusCard({
     }
   }
 
+  const isOwnProvince = !highlightProvince
+    || project.province_name === highlightProvince
+    || !project.province_name
+  const effectiveReadOnly = readOnly && !isOwnProvince
+  const canPostComment = canComment && !effectiveReadOnly
+  const showStatusControl = canChangeStatus && onStatusChange && !readOnly
+
   return (
-    <article className="project-status-card">
+    <article className={`project-status-card${isOwnProvince && highlightProvince ? ' project-card-own-province' : ''}`}>
       <div className="project-status-card-header">
-        <h4>{project.name}</h4>
-        {canChangeStatus && onStatusChange ? (
+        <div>
+          <h4>{project.name}</h4>
+          {project.province_name && (
+            <span className="project-province-tag">{project.province_name}</span>
+          )}
+          {effectiveReadOnly && (
+            <span className="portal-section-readonly-badge">Read-only</span>
+          )}
+        </div>
+        {showStatusControl ? (
           <div className="project-status-cell">
             <select
               value={project.status}
@@ -164,7 +181,7 @@ export default function ProjectStatusCard({
         onClick={() => setExpanded((v) => !v)}
         aria-expanded={expanded}
       >
-        {expanded ? 'Hide status comments' : `View & comment on status (${commentCount})`}
+        {expanded ? 'Hide status comments' : `View${canPostComment ? ' & comment on' : ''} status (${commentCount})`}
       </button>
 
       {expanded && (
@@ -195,7 +212,7 @@ export default function ProjectStatusCard({
             ))}
           </ul>
 
-          {canComment ? (
+          {canPostComment ? (
             <form className="project-comment-form" onSubmit={handleSubmitComment}>
               {submitSuccess && (
                 <div className="activity-form-success">Comment posted.</div>

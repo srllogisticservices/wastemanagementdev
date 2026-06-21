@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'apps.complaints',
     'apps.resources',
     'apps.administration',
+    'apps.compliance',
 ]
 
 MIDDLEWARE = [

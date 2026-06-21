@@ -1,26 +1,34 @@
-import { ECD_LOGO_SRC } from '../branding'
+import { ECD_DIVISION, ECD_LOGO_SRC, ECD_MINISTRY } from '../branding'
 
 export default function Footer() {
   return (
     <footer className="app-footer">
       <div className="footer-left">
-        <span className="footer-copyright">© 2026 — SRL logistics &amp; holdings</span>
+        <span className="footer-copyright">
+          Copyright © 2026 —{' '}
+          <a
+            href="https://www.srllogisticsandholdings.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-copyright-link"
+          >
+            SRL Logistics &amp; Holdings
+          </a>
+        </span>
       </div>
 
       <div className="footer-right">
-        <div className="footer-ecd-brand" aria-label="Environment Conservation Division">
+        <div className="footer-ecd-brand" aria-label={ECD_DIVISION}>
           <img
             src={ECD_LOGO_SRC}
-            alt="Environment Conservation Division logo"
+            alt="ECD logo"
             className="footer-logo-image"
             width={44}
             height={44}
           />
           <div className="footer-logo-text">
-            <span className="footer-logo-division">Environment Conservation Division</span>
-            <span className="footer-logo-ministry">
-              Ministry of Environment, Climate Change, Disaster Management and Meteorology
-            </span>
+            <span className="footer-logo-division">{ECD_DIVISION}</span>
+            <span className="footer-logo-ministry">{ECD_MINISTRY}</span>
           </div>
         </div>
       </div>

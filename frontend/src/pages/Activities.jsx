@@ -190,7 +190,7 @@ export default function Activities() {
     <div className="activities-page">
       <ProvincialScopeBanner />
       <div className="page-header portal-brand-header">
-        <h2>Waste Management Activities</h2>
+        <h2>Waste Activities</h2>
         <p>
           {isProvincialPortalOnly
             ? `${provinceName} — record and view provincial waste management activities`

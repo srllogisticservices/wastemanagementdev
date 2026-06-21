@@ -1,6 +1,6 @@
 # Waste Management Database Portal — Full Workflow Manual
 
-**Environment Conservation Division (ECD)**  
+**Environment and Conservation Division (ECD)**  
 **Solomon Islands — National Waste Management Database**  
 **Project:** `wastemanagementdatabasedev`
 
@@ -754,7 +754,7 @@ cd backend
 | **Name** | Mr. Wendy Beti |
 | **Role** | Database Coordinator |
 | **Phone** | 788888 |
-| **Organisation** | Environment Conservation Division (ECD) |
+| **Organisation** | Environment and Conservation Division (ECD) |
 | **Ministry** | Ministry of Environment, Climate Change, Disaster Management and Meteorology |
 
 Portal contact page: http://localhost:5000/contact

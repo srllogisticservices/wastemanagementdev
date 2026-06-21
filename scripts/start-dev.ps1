@@ -29,6 +29,7 @@ Write-Host "Running migrations and seeds..."
 & ..\venv\Scripts\python manage.py migrate --noinput
 & ..\venv\Scripts\python manage.py seed_data
 & ..\venv\Scripts\python manage.py seed_staff
+& ..\venv\Scripts\python manage.py seed_compliance
 
 Write-Host "Starting Django API on http://127.0.0.1:5001 ..."
 Start-Process -FilePath "..\venv\Scripts\python.exe" `

@@ -1,6 +1,6 @@
 # Waste Management Database Portal
 
-National waste management database portal for the **Solomon Islands** — Environment Conservation Division (ECD).
+National waste management database portal for the **Solomon Islands** — Environment and Conservation Division (ECD).
 
 ## Services & Ports
 

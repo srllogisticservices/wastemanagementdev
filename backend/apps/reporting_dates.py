@@ -21,6 +21,20 @@ REPORTING_DATE_FIELDS = {
   'NoticePenalty': 'issued_date',
   'Project': 'start_date',
   'WasteFacility': 'commissioned_date',
+  'WasteDischargeLicence': 'issued_date',
+  'PollutionAbatementNotice': 'issued_date',
+  'StopWorkNotice': 'issued_date',
+  'RegulatoryApplication': 'submitted_date',
+  'ComplianceReport': 'submitted_date',
+  'PlasticBanPermit': 'issued_date',
+  'ComplaintRegistryEntry': 'registered_date',
+  'ChemicalManagementRecord': 'record_date',
+  'InternationalFrameworkReport': 'submitted_date',
+  'TransboundaryMovement': 'movement_date',
+  'IllegalWasteTradeRecord': 'investigation_date',
+  'WasteSurvey': 'start_date',
+  'ChemicalInventory': 'inventory_date',
+  'PlasticInventory': 'inventory_date',
 }
 
 

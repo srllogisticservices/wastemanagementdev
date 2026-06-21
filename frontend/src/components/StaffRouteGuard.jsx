@@ -7,6 +7,7 @@ const STAFF_ONLY_PATHS = [
   '/waste-management',
   '/gis',
   '/projects',
+  '/compliance',
   '/reports',
   '/resources',
   '/data-import-export',

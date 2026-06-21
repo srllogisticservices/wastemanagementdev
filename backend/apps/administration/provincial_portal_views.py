@@ -59,12 +59,25 @@ def _province_filter(model, province_id):
     return model.objects.filter(province_id=province_id)
 
 
+def _all_programs_queryset(model):
+    """Programs & planning — visible nationwide in the provincial portal (read-only for provincial staff)."""
+    return model.objects.select_related('province').all()
+
+
+def _all_portal_projects():
+    """All national and provincial projects — read-only in provincial portal for provincial staff."""
+    return Project.objects.select_related('province').annotate(
+        comment_count=Count('status_comments'),
+    ).order_by('-start_date')
+
+
 @api_view(['GET'])
 @permission_classes([IsAuthenticated, HasProvincialPortalPermission])
 def provincial_portal(request):
     """
-    Provincial portal — province data including programs, categories framework,
-    waste activities, and facilities.
+    Provincial portal — province-scoped activities & facilities;
+    programs and projects are shown nationwide (read-only for provincial staff).
+    National staff see all records when browsing any provincial portal.
     """
     profile = get_staff_profile(request.user)
     if not profile or not profile.is_active:
@@ -89,27 +102,42 @@ def provincial_portal(request):
 
     pid = province.id
     pf = lambda model: _province_filter(model, pid)
+    provincial_viewer = is_provincial_staff(request.user)
 
-    province_projects = Project.objects.select_related('province').filter(
-        province_id=pid,
-    ).annotate(comment_count=Count('status_comments'))
-    national_framework = Project.objects.select_related('province').filter(
-        project_type='j_prism_3',
-        province__isnull=True,
-    ).annotate(comment_count=Count('status_comments'))
-    portal_projects = (province_projects | national_framework).distinct().order_by('-start_date')
+    portal_projects = _all_portal_projects()
 
     return Response({
         'province': ProvinceSerializer(province).data,
-        'access_scope': 'provincial' if is_provincial_staff(request.user) else 'national',
+        'access_scope': 'provincial' if provincial_viewer else 'national',
+        'data_scope': {
+            'activities': 'own_province',
+            'facilities': 'own_province',
+            'programs': 'all_provinces_read_only' if provincial_viewer else 'all_provinces',
+            'projects': 'all_provinces_read_only' if provincial_viewer else 'all_provinces',
+        },
+        'read_only_sections': ['programs_planning', 'projects'] if provincial_viewer else [],
         'programs_planning': {
-            'ordinances': ProvincialOrdinanceSerializer(pf(ProvincialOrdinance), many=True).data,
-            'strategies': ProvincialStrategySerializer(pf(ProvincialStrategy), many=True).data,
-            'action_plans': ProvincialActionPlanSerializer(pf(ProvincialActionPlan), many=True).data,
-            'waste_programs': ProvincialWasteProgramSerializer(pf(ProvincialWasteProgram), many=True).data,
-            'awareness_programs': AwarenessProgramSerializer(pf(AwarenessProgram), many=True).data,
-            'collection_programs': CollectionProgramSerializer(pf(CollectionProgram), many=True).data,
-            'recycling_programs': RecyclingProgramSerializer(pf(RecyclingProgram), many=True).data,
+            'ordinances': ProvincialOrdinanceSerializer(
+                _all_programs_queryset(ProvincialOrdinance), many=True,
+            ).data,
+            'strategies': ProvincialStrategySerializer(
+                _all_programs_queryset(ProvincialStrategy), many=True,
+            ).data,
+            'action_plans': ProvincialActionPlanSerializer(
+                _all_programs_queryset(ProvincialActionPlan), many=True,
+            ).data,
+            'waste_programs': ProvincialWasteProgramSerializer(
+                _all_programs_queryset(ProvincialWasteProgram), many=True,
+            ).data,
+            'awareness_programs': AwarenessProgramSerializer(
+                _all_programs_queryset(AwarenessProgram), many=True,
+            ).data,
+            'collection_programs': CollectionProgramSerializer(
+                _all_programs_queryset(CollectionProgram), many=True,
+            ).data,
+            'recycling_programs': RecyclingProgramSerializer(
+                _all_programs_queryset(RecyclingProgram), many=True,
+            ).data,
             'projects': ProjectSerializer(
                 portal_projects,
                 many=True,
@@ -133,13 +161,27 @@ def provincial_portal(request):
         },
         'facilities': WasteFacilitySerializer(pf(WasteFacility), many=True).data,
         # Flat keys kept for backward compatibility
-        'ordinances': ProvincialOrdinanceSerializer(pf(ProvincialOrdinance), many=True).data,
-        'strategies': ProvincialStrategySerializer(pf(ProvincialStrategy), many=True).data,
-        'action_plans': ProvincialActionPlanSerializer(pf(ProvincialActionPlan), many=True).data,
-        'waste_programs': ProvincialWasteProgramSerializer(pf(ProvincialWasteProgram), many=True).data,
-        'awareness_programs': AwarenessProgramSerializer(pf(AwarenessProgram), many=True).data,
-        'collection_programs': CollectionProgramSerializer(pf(CollectionProgram), many=True).data,
-        'recycling_programs': RecyclingProgramSerializer(pf(RecyclingProgram), many=True).data,
+        'ordinances': ProvincialOrdinanceSerializer(
+            _all_programs_queryset(ProvincialOrdinance), many=True,
+        ).data,
+        'strategies': ProvincialStrategySerializer(
+            _all_programs_queryset(ProvincialStrategy), many=True,
+        ).data,
+        'action_plans': ProvincialActionPlanSerializer(
+            _all_programs_queryset(ProvincialActionPlan), many=True,
+        ).data,
+        'waste_programs': ProvincialWasteProgramSerializer(
+            _all_programs_queryset(ProvincialWasteProgram), many=True,
+        ).data,
+        'awareness_programs': AwarenessProgramSerializer(
+            _all_programs_queryset(AwarenessProgram), many=True,
+        ).data,
+        'collection_programs': CollectionProgramSerializer(
+            _all_programs_queryset(CollectionProgram), many=True,
+        ).data,
+        'recycling_programs': RecyclingProgramSerializer(
+            _all_programs_queryset(RecyclingProgram), many=True,
+        ).data,
         'projects': ProjectSerializer(
             portal_projects,
             many=True,

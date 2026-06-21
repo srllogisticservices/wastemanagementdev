@@ -1,17 +1,19 @@
+import PageHeader from '../components/PageHeader'
+import { ECD_DIVISION } from '../branding'
+
 export default function RequestResources() {
   return (
     <div>
-      <div className="page-header">
-        <h2>Request Resources / Data</h2>
-        <p>Submit a request for official waste management data, reports, or documents from ECD</p>
-      </div>
+      <PageHeader title="Request Resources / Data">
+        Submit a request for official waste management data, reports, or documents from {ECD_DIVISION}
+      </PageHeader>
 
       <div className="card">
         <h3>How to request</h3>
         <p>
           Members of the public, researchers, and partner organizations may request access to
           specific waste management datasets, provincial reports, or policy documents. Send your
-          request to the Environment Conservation Division with the details below.
+          request to the Environment and Conservation Division with the details below.
         </p>
         <ul className="public-info-list">
           <li>Your name and organization</li>

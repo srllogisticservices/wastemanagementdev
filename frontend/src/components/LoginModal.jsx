@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { PORTAL_NAME } from '../branding'
 import { useAuth } from '../context/AuthContext'
 
 export default function LoginModal({ open, onClose }) {
@@ -41,7 +42,7 @@ export default function LoginModal({ open, onClose }) {
         <div className="login-header">
           <span className="login-staff-badge">Staff Only Access</span>
           <h3 id="login-title">Staff Login</h3>
-          <p>Authorized ECD and provincial staff only. Public users can browse without logging in.</p>
+          <p>{PORTAL_NAME} — authorized ECD and provincial staff only.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="login-form">
@@ -53,7 +54,7 @@ export default function LoginModal({ open, onClose }) {
               type="text"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="e.g. ecd.admin or staff.mal"
+              placeholder="Staff username"
               autoComplete="username"
               required
             />
@@ -71,17 +72,9 @@ export default function LoginModal({ open, onClose }) {
           </label>
 
           <button type="submit" className="login-submit" disabled={submitting}>
-            {submitting ? 'Signing in...' : 'Sign In to Database'}
+            {submitting ? 'Signing in…' : 'Staff Login'}
           </button>
         </form>
-
-        <div className="login-help">
-          <p><strong>Demo accounts:</strong></p>
-          <ul>
-            <li>National Admin: <code>ecd.admin</code> / <code>admin123</code></li>
-            <li>Provincial Officer: <code>staff.mal</code> / <code>staff123</code></li>
-          </ul>
-        </div>
       </div>
     </div>
   )

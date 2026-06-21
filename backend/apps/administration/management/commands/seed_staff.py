@@ -39,6 +39,8 @@ PERMISSIONS = [
     ('ordinances.manage', 'Manage Provincial Ordinances', 'ordinances'),
     ('programs.view', 'View Provincial Programs', 'programs'),
     ('programs.manage', 'Manage Provincial Programs', 'programs'),
+    ('compliance.view', 'View Compliance & Regulatory Records', 'compliance'),
+    ('compliance.manage', 'Manage Compliance & Regulatory Records', 'compliance'),
 ]
 
 ROLES = {
@@ -67,6 +69,8 @@ ROLES = {
             'projects.manage',
             'resources.view',
             'resources.manage',
+            'compliance.view',
+            'compliance.manage',
             'data_import_export.view',
             'data_import_export.submit',
         ],
@@ -88,6 +92,8 @@ ROLES = {
             'projects.manage',
             'resources.view',
             'resources.manage',
+            'compliance.view',
+            'compliance.manage',
             'data_import_export.view',
             'data_import_export.submit',
         ],
@@ -152,9 +158,10 @@ class Command(BaseCommand):
             defaults={
                 'user': national_user,
                 'job_title': 'National Waste Database Administrator',
-                'department': 'Environment Conservation Division',
+                'department': 'Environment and Conservation Division',
                 'staff_type': 'national',
                 'organization': 'Ministry of Environment',
+                'phone': '788888',
                 'is_active': True,
             },
         )
@@ -192,6 +199,7 @@ class Command(BaseCommand):
                     'department': org_name,
                     'staff_type': 'provincial',
                     'organization': org_name,
+                    'phone': '788888',
                     'is_active': True,
                 },
             )

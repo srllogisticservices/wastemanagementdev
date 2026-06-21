@@ -8,7 +8,7 @@ export default function DataImportExport() {
   return (
     <div>
       <div className="page-header portal-brand-header">
-        <h2>Data Import / Export</h2>
+        <h2>Data Import/Export</h2>
         <p>
           {isProvincial
             ? `${user?.province_name || 'Provincial'} — ECD standard templates for provincial waste data`

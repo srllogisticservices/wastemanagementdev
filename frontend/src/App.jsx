@@ -13,6 +13,7 @@ import About from './pages/About'
 import PublicInformation from './pages/PublicInformation'
 import RequestResources from './pages/RequestResources'
 import Contact from './pages/Contact'
+import Search from './pages/Search'
 import Dashboard from './pages/Dashboard'
 import Provinces from './pages/Provinces'
 import ProvincialPortal from './pages/ProvincialPortal'
@@ -28,6 +29,7 @@ import Complaints from './pages/Complaints'
 import Resources from './pages/Resources'
 import Administration from './pages/Administration'
 import DataImportExport from './pages/DataImportExport'
+import Compliance from './pages/Compliance'
 
 function AppRoutes() {
   const { loginModalOpen, closeLogin } = useAuth()
@@ -46,6 +48,7 @@ function AppRoutes() {
                 <Route path="/public-information" element={<PublicInformation />} />
                 <Route path="/request-resources" element={<RequestResources />} />
                 <Route path="/contact" element={<Contact />} />
+                <Route path="/search" element={<Search />} />
 
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/provinces" element={<Provinces />} />
@@ -65,6 +68,7 @@ function AppRoutes() {
                 <Route path="/gis" element={<GISMapping />} />
                 <Route path="/projects" element={<Projects />} />
                 <Route path="/complaints" element={<Complaints />} />
+                <Route path="/compliance" element={<Compliance />} />
                 <Route path="/reports" element={<Reports />} />
                 <Route path="/monitoring" element={<Navigate to="/reports" replace />} />
                 <Route path="/resources" element={<Resources />} />

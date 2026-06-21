@@ -100,14 +100,8 @@ export const PROVINCIAL_PORTAL_SECTIONS = [
   {
     id: 'programs-planning',
     label: 'Programs & Planning',
-    description: 'Ordinances, strategies, action plans, and provincial waste programs',
+    description: 'Ordinances, strategies, action plans, provincial programs, and projects',
     anchor: 'programs-planning',
-  },
-  {
-    id: 'projects-programs',
-    label: 'J-JRISMS Projects & Programs',
-    description: 'National and provincial projects under J-JRISMS — donor, community, and awareness initiatives',
-    anchor: 'projects-programs',
   },
   {
     id: 'waste-categories',
@@ -135,7 +129,8 @@ export const PROVINCIAL_PORTAL_MODULES = PROVINCIAL_PORTAL_PROGRAM_MODULES
 /** Public navigation — before staff login */
 export const PUBLIC_NAV_ITEMS = [
   { path: '/', label: 'Home', icon: 'home', end: true },
-  { path: '/about', label: 'About ECD Waste Management', icon: 'about' },
+  { path: '/search', label: 'Search Database', icon: 'search' },
+  { path: '/about', label: 'About ECD', icon: 'about' },
   { path: '/complaints', label: 'Complaints & Enforcement', icon: 'complaints' },
   { path: '/public-information', label: 'Public Information', icon: 'info' },
   { path: '/request-resources', label: 'Request Resources / Data', icon: 'request' },
@@ -146,11 +141,13 @@ export const PUBLIC_NAV_ITEMS = [
 /** Staff navigation — after login (national administrators) */
 export const STAFF_NAV_ITEMS = [
   { path: '/dashboard', label: 'Dashboard', icon: 'dashboard', end: true },
+  { path: '/search', label: 'Search Database', icon: 'search' },
   { path: '/provinces', label: 'Provinces', icon: 'provinces' },
   { path: '/waste-management', label: 'Waste Management', icon: 'wasteManagement' },
   { path: '/gis', label: 'GIS Mapping', icon: 'gis' },
-  { path: '/projects', label: 'Projects & Programs', icon: 'projects' },
+  { path: '/projects', label: 'Programs & Projects', icon: 'projects' },
   { path: '/complaints', label: 'Complaints & Enforcement', icon: 'complaints' },
+  { path: '/compliance', label: 'Compliance & Regulatory', icon: 'compliance' },
   { path: '/reports', label: 'Reports', icon: 'reports' },
   { path: '/resources', label: 'Resources', icon: 'resources' },
   { path: '/data-import-export', label: 'Data Import/Export', icon: 'dataImportExport' },
@@ -161,10 +158,12 @@ export const STAFF_NAV_ITEMS = [
 /** Provincial staff — own province portal, hub, categories, activities, facilities */
 export const PROVINCIAL_STAFF_NAV_ITEMS = [
   { path: '/provincial-portal', label: 'Provincial Portal', icon: 'provinces' },
+  { path: '/search', label: 'Search Database', icon: 'search' },
   { path: '/provincial-hub', label: 'Provincial Hub', icon: 'wasteManagement' },
   { path: '/categories', label: 'Waste Categories', icon: 'categories' },
   { path: '/activities', label: 'Waste Activities', icon: 'activities' },
   { path: '/facilities', label: 'Waste Facilities', icon: 'facilities' },
+  { path: '/compliance', label: 'Compliance & Regulatory', icon: 'compliance' },
   { path: '/resources', label: 'Resources & Documents', icon: 'resources' },
   { path: '/data-import-export', label: 'Data Import/Export', icon: 'dataImportExport' },
   { action: 'logout', label: 'Logout', icon: 'logout' },
